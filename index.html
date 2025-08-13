@@ -1,0 +1,678 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Pontos - Jiu-Jitsu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .setup-section {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .athletes-setup {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .athlete-setup {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .athlete-setup h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .start-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .competition-area {
+            display: none;
+            padding: 30px;
+        }
+
+        .athletes-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .athlete-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .athlete-card.athlete1 {
+            border-color: #e74c3c;
+        }
+
+        .athlete-card.athlete2 {
+            border-color: #3498db;
+        }
+
+        .athlete-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .athlete-team {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .points-section {
+            margin-bottom: 20px;
+        }
+
+        .points-section h4 {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .points-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .point-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 60px;
+        }
+
+        .takedown-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .takedown-btn:hover {
+            background: #219a52;
+        }
+
+        .guard-pass-btn {
+            background: #f39c12;
+            color: white;
+        }
+
+        .guard-pass-btn:hover {
+            background: #e67e22;
+        }
+
+        .mount-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .mount-btn:hover {
+            background: #c0392b;
+        }
+
+        .back-control-btn {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .back-control-btn:hover {
+            background: #8e44ad;
+        }
+
+        .knee-belly-btn {
+            background: #34495e;
+            color: white;
+        }
+
+        .knee-belly-btn:hover {
+            background: #2c3e50;
+        }
+
+        .timer-section {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 15px;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-display.warning {
+            color: #f39c12;
+            animation: pulse 1s infinite;
+        }
+
+        .timer-display.danger {
+            color: #e74c3c;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .time-input {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #34495e;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .timer-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .start-timer-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .start-timer-btn:hover {
+            background: #219a52;
+        }
+
+        .pause-timer-btn {
+            background: #f39c12;
+            color: white;
+        }
+
+        .pause-timer-btn:hover {
+            background: #e67e22;
+        }
+
+        .reset-timer-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .reset-timer-btn:hover {
+            background: #c0392b;
+        }
+
+        .preset-times {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .preset-btn {
+            padding: 8px 15px;
+            background: #34495e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .preset-btn:hover {
+            background: #2c3e50;
+        }
+
+        .reset-section {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .reset-btn {
+            padding: 12px 30px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #7f8c8d;
+        }
+
+        .new-fight-btn {
+            background: #3498db;
+        }
+
+        .new-fight-btn:hover {
+            background: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            .athletes-setup,
+            .athletes-display {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .score-display {
+                font-size: 3rem;
+            }
+
+            .points-buttons {
+                flex-direction: column;
+            }
+
+            .point-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥋 Controle de Pontos</h1>
+            <p>Sistema de Pontuação para Competição de Jiu-Jitsu</p>
+        </div>
+
+        <div class="setup-section" id="setupSection">
+            <div class="athletes-setup">
+                <div class="athlete-setup">
+                    <h3>Atleta 1 (Vermelho)</h3>
+                    <div class="form-group">
+                        <label for="athlete1Name">Nome do Atleta:</label>
+                        <input type="text" id="athlete1Name" placeholder="Digite o nome do atleta">
+                    </div>
+                    <div class="form-group">
+                        <label for="athlete1Team">Equipe:</label>
+                        <input type="text" id="athlete1Team" placeholder="Digite o nome da equipe">
+                    </div>
+                </div>
+
+                <div class="athlete-setup">
+                    <h3>Atleta 2 (Azul)</h3>
+                    <div class="form-group">
+                        <label for="athlete2Name">Nome do Atleta:</label>
+                        <input type="text" id="athlete2Name" placeholder="Digite o nome do atleta">
+                    </div>
+                    <div class="form-group">
+                        <label for="athlete2Team">Equipe:</label>
+                        <input type="text" id="athlete2Team" placeholder="Digite o nome da equipe">
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startCompetition()">Iniciar Competição</button>
+        </div>
+
+        <div class="competition-area" id="competitionArea">
+            <div class="timer-section">
+                <h3>⏱️ Cronômetro da Luta</h3>
+                <div class="timer-display" id="timerDisplay">05:00</div>
+                
+                <div class="preset-times">
+                    <button class="preset-btn" onclick="setPresetTime(3, 0)">Mirim (3:00)</button>
+                    <button class="preset-btn" onclick="setPresetTime(4, 0)">Infantil (4:00)</button>
+                    <button class="preset-btn" onclick="setPresetTime(5, 0)">Juvenil (5:00)</button>
+                    <button class="preset-btn" onclick="setPresetTime(6, 0)">Adulto (6:00)</button>
+                    <button class="preset-btn" onclick="setPresetTime(8, 0)">Master (8:00)</button>
+                    <button class="preset-btn" onclick="setPresetTime(10, 0)">Absoluto (10:00)</button>
+                </div>
+                
+                <div class="timer-controls">
+                    <input type="number" class="time-input" id="minutesInput" min="0" max="59" value="5" placeholder="Min">
+                    <span>:</span>
+                    <input type="number" class="time-input" id="secondsInput" min="0" max="59" value="0" placeholder="Seg">
+                    <button class="timer-btn start-timer-btn" id="startPauseBtn" onclick="toggleTimer()">Iniciar</button>
+                    <button class="timer-btn reset-timer-btn" onclick="resetTimer()">Resetar</button>
+                </div>
+            </div>
+
+            <div class="athletes-display">
+                <div class="athlete-card athlete1">
+                    <div class="athlete-name" id="displayAthlete1Name">Atleta 1</div>
+                    <div class="athlete-team" id="displayAthlete1Team">Equipe</div>
+                    <div class="score-display" id="athlete1Score">0</div>
+                    
+                    <div class="points-section">
+                        <h4>Adicionar Pontos:</h4>
+                        <div class="points-buttons">
+                            <button class="point-btn takedown-btn" onclick="addPoints(1, 2)">Queda (2)</button>
+                            <button class="point-btn guard-pass-btn" onclick="addPoints(1, 3)">Passagem (3)</button>
+                            <button class="point-btn mount-btn" onclick="addPoints(1, 4)">Montada (4)</button>
+                            <button class="point-btn back-control-btn" onclick="addPoints(1, 4)">Pegada Costas (4)</button>
+                            <button class="point-btn knee-belly-btn" onclick="addPoints(1, 2)">Joelho Barriga (2)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="athlete-card athlete2">
+                    <div class="athlete-name" id="displayAthlete2Name">Atleta 2</div>
+                    <div class="athlete-team" id="displayAthlete2Team">Equipe</div>
+                    <div class="score-display" id="athlete2Score">0</div>
+                    
+                    <div class="points-section">
+                        <h4>Adicionar Pontos:</h4>
+                        <div class="points-buttons">
+                            <button class="point-btn takedown-btn" onclick="addPoints(2, 2)">Queda (2)</button>
+                            <button class="point-btn guard-pass-btn" onclick="addPoints(2, 3)">Passagem (3)</button>
+                            <button class="point-btn mount-btn" onclick="addPoints(2, 4)">Montada (4)</button>
+                            <button class="point-btn back-control-btn" onclick="addPoints(2, 4)">Pegada Costas (4)</button>
+                            <button class="point-btn knee-belly-btn" onclick="addPoints(2, 2)">Joelho Barriga (2)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reset-section">
+                <button class="reset-btn" onclick="resetScores()">Zerar Pontos</button>
+                <button class="reset-btn new-fight-btn" onclick="newFight()">Nova Luta</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let athlete1Points = 0;
+        let athlete2Points = 0;
+        
+        // Variáveis do cronômetro
+        let timerInterval = null;
+        let totalSeconds = 300; // 5 minutos por padrão
+        let isRunning = false;
+
+        function startCompetition() {
+            const athlete1Name = document.getElementById('athlete1Name').value || 'Atleta 1';
+            const athlete1Team = document.getElementById('athlete1Team').value || 'Equipe 1';
+            const athlete2Name = document.getElementById('athlete2Name').value || 'Atleta 2';
+            const athlete2Team = document.getElementById('athlete2Team').value || 'Equipe 2';
+
+            document.getElementById('displayAthlete1Name').textContent = athlete1Name;
+            document.getElementById('displayAthlete1Team').textContent = athlete1Team;
+            document.getElementById('displayAthlete2Name').textContent = athlete2Name;
+            document.getElementById('displayAthlete2Team').textContent = athlete2Team;
+
+            document.getElementById('setupSection').style.display = 'none';
+            document.getElementById('competitionArea').style.display = 'block';
+        }
+
+        function addPoints(athlete, points) {
+            if (athlete === 1) {
+                athlete1Points += points;
+                document.getElementById('athlete1Score').textContent = athlete1Points;
+                
+                // Animação visual
+                const scoreElement = document.getElementById('athlete1Score');
+                scoreElement.style.transform = 'scale(1.2)';
+                scoreElement.style.color = '#e74c3c';
+                setTimeout(() => {
+                    scoreElement.style.transform = 'scale(1)';
+                    scoreElement.style.color = '#333';
+                }, 300);
+            } else {
+                athlete2Points += points;
+                document.getElementById('athlete2Score').textContent = athlete2Points;
+                
+                // Animação visual
+                const scoreElement = document.getElementById('athlete2Score');
+                scoreElement.style.transform = 'scale(1.2)';
+                scoreElement.style.color = '#3498db';
+                setTimeout(() => {
+                    scoreElement.style.transform = 'scale(1)';
+                    scoreElement.style.color = '#333';
+                }, 300);
+            }
+        }
+
+        function resetScores() {
+            athlete1Points = 0;
+            athlete2Points = 0;
+            document.getElementById('athlete1Score').textContent = '0';
+            document.getElementById('athlete2Score').textContent = '0';
+        }
+
+        function newFight() {
+            resetScores();
+            resetTimer();
+            document.getElementById('setupSection').style.display = 'block';
+            document.getElementById('competitionArea').style.display = 'none';
+            
+            // Limpar campos
+            document.getElementById('athlete1Name').value = '';
+            document.getElementById('athlete1Team').value = '';
+            document.getElementById('athlete2Name').value = '';
+            document.getElementById('athlete2Team').value = '';
+        }
+
+        // Funções do cronômetro
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timerDisplay');
+            display.textContent = formatTime(totalSeconds);
+            
+            // Remover classes de aviso
+            display.classList.remove('warning', 'danger');
+            
+            // Adicionar avisos visuais
+            if (totalSeconds <= 30 && totalSeconds > 10) {
+                display.classList.add('warning');
+            } else if (totalSeconds <= 10) {
+                display.classList.add('danger');
+            }
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('startPauseBtn');
+            
+            if (!isRunning) {
+                // Iniciar cronômetro
+                updateTimeFromInputs();
+                isRunning = true;
+                btn.textContent = 'Pausar';
+                btn.className = 'timer-btn pause-timer-btn';
+                
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        // Tempo esgotado
+                        clearInterval(timerInterval);
+                        isRunning = false;
+                        btn.textContent = 'Iniciar';
+                        btn.className = 'timer-btn start-timer-btn';
+                        alert('⏰ TEMPO ESGOTADO! A luta terminou.');
+                    }
+                }, 1000);
+            } else {
+                // Pausar cronômetro
+                clearInterval(timerInterval);
+                isRunning = false;
+                btn.textContent = 'Continuar';
+                btn.className = 'timer-btn start-timer-btn';
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            updateTimeFromInputs();
+            updateTimerDisplay();
+            
+            const btn = document.getElementById('startPauseBtn');
+            btn.textContent = 'Iniciar';
+            btn.className = 'timer-btn start-timer-btn';
+        }
+
+        function updateTimeFromInputs() {
+            const minutes = parseInt(document.getElementById('minutesInput').value) || 0;
+            const seconds = parseInt(document.getElementById('secondsInput').value) || 0;
+            totalSeconds = (minutes * 60) + seconds;
+            updateTimerDisplay();
+        }
+
+        function setPresetTime(minutes, seconds) {
+            document.getElementById('minutesInput').value = minutes;
+            document.getElementById('secondsInput').value = seconds;
+            totalSeconds = (minutes * 60) + seconds;
+            updateTimerDisplay();
+            
+            // Parar cronômetro se estiver rodando
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                const btn = document.getElementById('startPauseBtn');
+                btn.textContent = 'Iniciar';
+                btn.className = 'timer-btn start-timer-btn';
+            }
+        }
+
+        // Atualizar cronômetro quando os inputs mudarem
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('minutesInput').addEventListener('change', updateTimeFromInputs);
+            document.getElementById('secondsInput').addEventListener('change', updateTimeFromInputs);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d91e2a8453f633',t:'MTc1NDkyOTgyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
